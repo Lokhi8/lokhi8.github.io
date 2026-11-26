@@ -103,7 +103,7 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
   <a href="#leading">01 · Leading change</a>
   <a href="#tenders">02 · Lost bids to a new product</a>
   <a href="#roadmap">03 · Choosing what to build</a>
-  <a href="#forma">04 · Forma, my own app</a>
+  <a href="#forma">04 · Forma: building with AI agents</a>
   <a href="#expresso">05 · Expresso, a student app</a>
 </nav>
 <section class="case" id="leading" aria-labelledby="h6">
@@ -157,24 +157,34 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
 <section class="case" id="forma" aria-labelledby="h3">
   <div class="tab">04</div>
   <div class="body">
-    <span class="mono">My own product · built alone · <a href="https://forma.coach">forma.coach</a></span>
-    <h2 id="h3">Forma: a strength-training coach that plans each day around how well you recovered.</h2>
-    <p class="tldr">An app I built on my own has created over 1,100 workouts for more than 380 users.</p>
-    <div class="part"><h3>The situation</h3><p>Most training apps give you the same plan whether you slept well or badly. I wanted an app that adjusts each day's workout to your recovery, and I wanted to build it myself from start to finish.</p></div>
-    <div class="part"><h3>What I did</h3><p>I designed and built Forma on my own. It reads recovery data from your watch, and a set of fixed rules picks the right workout for the day. You can swap any exercise you cannot do, and the workout goes straight to your Garmin watch. An AI assistant that explains each workout is in development.</p></div>
-    <figure><svg viewBox="0 0 640 120" width="100%" role="img" aria-label="Flow from recovery data to rules engine to daily session to Garmin watch to logged results, which feed back into the next session">
+    <span class="mono">My own product · built alone, 8 to 10 hours a week · <a href="https://forma.coach">forma.coach</a></span>
+    <h2 id="h3">Forma: a live product I run with AI agents, inside the product and in how it is built.</h2>
+    <p class="tldr">I built and run a strength-training app on my own. Claude Code builds it from my written briefs, and a Claude connector I deployed lets users talk to their training data. Rules, not AI, decide each workout.</p>
+    <div class="strip">
+      <div><b>390+</b><span>users, 95 with accounts; 1,100+ workouts created</span></div>
+      <div><b>~120</b><span>sprints delivered by Claude Code from written briefs</span></div>
+      <div><b>1,600+</b><span>automated tests, plus about 50 verification gates</span></div>
+    </div>
+    <div class="part"><h3>The situation</h3><p>Most training apps give you the same plan whether you slept well or badly. I wanted an app that adjusts each day's workout to your recovery. I also wanted to learn, first hand, what it takes to run a real product with AI agents, with only a few hours a week.</p></div>
+    <div class="part"><h3>Agents in the product</h3><p>Forma reads recovery data from your watch, and a rules engine picks the right workout for the day. It goes straight to your Garmin watch. I then deployed a Claude connector (a remote MCP server) into the live product, so you can ask Claude about your training. It signs you in with OAuth and has 6 tools. Every tool calls the same production endpoints as the web app, so the same billing, privacy and data rules apply to the agent. And no tool can write or change a workout: the agent explains, and the rules engine decides.</p></div>
+    <figure><svg viewBox="0 0 640 150" width="100%" role="img" aria-label="Recovery data flows to the rules engine, which sets today's session and sends it to the Garmin watch. A Claude connector reads the same data through read-only tools and explains the session, but cannot change it.">
         <g font-size="13">
-          <rect x="10" y="35" width="110" height="46" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)"/><text x="65" y="63" text-anchor="middle" fill="var(--ink)">Recovery data</text>
-          <rect x="140" y="35" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="195" y="63" text-anchor="middle" fill="var(--ink)">Fixed rules</text>
-          <rect x="270" y="35" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="325" y="63" text-anchor="middle" fill="var(--ink)">Today's session</text>
-          <rect x="400" y="35" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="455" y="63" text-anchor="middle" fill="var(--ink)">Garmin watch</text>
-          <rect x="530" y="35" width="100" height="46" rx="4" fill="var(--signal-soft)" stroke="var(--signal)"/><text x="580" y="63" text-anchor="middle" fill="var(--ink)">Results saved</text>
+          <rect x="10" y="20" width="110" height="46" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)"/><text x="65" y="48" text-anchor="middle" fill="var(--ink)">Recovery data</text>
+          <rect x="140" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="195" y="48" text-anchor="middle" fill="var(--ink)">Rules engine</text>
+          <rect x="270" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="325" y="48" text-anchor="middle" fill="var(--ink)">Today's session</text>
+          <rect x="400" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="455" y="48" text-anchor="middle" fill="var(--ink)">Garmin watch</text>
+          <rect x="140" y="96" width="240" height="46" rx="4" fill="var(--signal-soft)" stroke="var(--signal)"/><text x="260" y="117" text-anchor="middle" fill="var(--ink)">Claude connector: 6 read-only tools</text><text x="260" y="134" text-anchor="middle" fill="var(--muted)" font-size="12">explains, never decides</text>
         </g>
-        <g stroke="currentColor" stroke-opacity=".5" fill="none"><path d="M120 58h18M250 58h18M380 58h18M510 58h18"/><path d="M580 81v24H195V83"/></g>
-      </svg><figcaption>Built with Python and a Postgres database, a React web app, an app on the Garmin watch, and Stripe for payments.</figcaption></figure>
-    <div class="part"><h3>The result</h3><p>Forma has created more than 1,100 workouts for over 380 users. Two early choices did not work, and I changed them:</p><ul class="plain"><li><b>No account, no history.</b> People could build workouts without signing up, so the app could not learn from their past sessions. Returning users now sign up first.</li><li><b>Asking for payment too early.</b> We asked for card details before the first workout. Now the first workout is free, and the trial starts the next day.</li></ul></div>
-    <div class="strip"><div><b>1,100+</b><span>workouts created</span></div><div><b>380+</b><span>users</span></div><div><b>1</b><span>person: design, build, launch and support</span></div></div>
-    <p class="learn"><b>What I learned</b><br>Let people feel the value before you ask them for anything. And use fixed rules where safety matters: the AI explains the workout, but it does not choose it.</p>
+        <g stroke="currentColor" stroke-opacity=".5" fill="none"><path d="M120 43h18M250 43h18M380 43h18"/><path d="M195 96V68M325 96V68" stroke-dasharray="4 3"/></g>
+      </svg><figcaption>The agent reads the same data as the product, through the same rules. It cannot change a workout.</figcaption></figure>
+    <div class="part"><h3>Agents in the delivery</h3><p>I run Forma's delivery as an AI-agent engineering programme. I write the brief; Claude Code builds it. About 120 logged sprints since February 2026. I learned quickly that AI output needs checking, so I put the product's rules in one source of truth and built over 1,600 automated tests and about 50 verification gates, including browser tests that walk through the real user journey and a check that no screen is a dead end.</p></div>
+    <div class="part"><h3>What broke, and what I changed</h3><ul class="plain">
+      <li>The checks found real problems that a demo would hide, such as errors from the Garmin connection that never reached the user, and a recovery reading shown with the wrong label. I treat each one as a product lesson, not only a bug.</li>
+      <li>Early on, people could build workouts without an account, so Forma had no history and could repeat yesterday's muscle group. Returning users now sign up first.</li>
+      <li>A small study of early users who sent workouts to their watch showed they had not left: they had moved to the watch. So I moved the retention metric, and the plan, from web visits to the wrist.</li>
+      <li>I cut the annual price from £119 to £59, so it sits below Garmin's own subscription.</li>
+    </ul></div>
+    <p class="learn"><b>What I learned</b><br>AI agents make a solo builder fast, but speed without checks is risk. Put the rules where safety matters, let the AI explain, and measure everything before you trust it. Forma is pre-revenue; what it proves is the way of working.</p>
   </div>
 </section>
 <section class="case" id="expresso" aria-labelledby="h5">
