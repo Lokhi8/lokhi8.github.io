@@ -6,81 +6,78 @@
 <title>Lokh Manda · Product</title>
 <meta name="description" content="Product portfolio of Lokh Manda: evidence-led product decisions, new products from zero to revenue, and AI in everyday product work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: editorial single column; each case study is a "file" with a numbered tab, a big claim, evidence strip and a small diagram */
+/* VOICE: formal and diligent, like a consulting case-study pack.
+   IDEA: a printed product portfolio: numbered evidence, ruled tables, calm text.
+   PICTURE: the existing diagrams (scoring table, connector flow, Octalysis chart).
+   COLOUR and TYPE: white, ink, one deep navy accent; IBM Plex Sans throughout.
+   LAYOUT: one 880px column, ruled figure rows, case studies separated by rules. */
 :root{
-  --paper:#f6f6f2; --surface:#ffffff; --ink:#111418; --muted:#5a6068; --rule:#dcddd6;
-  --cobalt:#2546f0; --cobalt-soft:#e6eafe; --signal:#e8a200; --signal-soft:#fbf1d6; --ok:#1f7a4d;
-  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --paper:#ffffff; --surface:#f7f8fa; --ink:#14181f; --muted:#5b6472; --rule:#e2e5ea;
+  --accent:#1d3557; --accent-soft:#eef2f7; --note:#f4f5f7;
   --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0f1114; --surface:#161a1f; --ink:#eceee9; --muted:#9aa1aa; --rule:#2a3038;
-  --cobalt:#8ea0ff; --cobalt-soft:#1b2345; --signal:#f5c04a; --signal-soft:#3a2f12; --ok:#6fd3a0; color-scheme:dark}}
+  --paper:#0f1216; --surface:#161a20; --ink:#e8eaee; --muted:#9aa3af; --rule:#262c35;
+  --accent:#9db7d8; --accent-soft:#1a2230; --note:#171b21; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0f1114; --surface:#161a1f; --ink:#eceee9; --muted:#9aa1aa; --rule:#2a3038;
-  --cobalt:#8ea0ff; --cobalt-soft:#1b2345; --signal:#f5c04a; --signal-soft:#3a2f12; --ok:#6fd3a0; color-scheme:dark}
+  --paper:#0f1216; --surface:#161a20; --ink:#e8eaee; --muted:#9aa3af; --rule:#262c35;
+  --accent:#9db7d8; --accent-soft:#1a2230; --note:#171b21; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);margin:0}
-.wrap{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:56px 96px}
-a{color:var(--cobalt);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-p{margin:0;max-width:66ch}
-.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* hero */
-.hero{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:48px;border-bottom:1px solid var(--rule)}
-.hero h1{font:400 clamp(44px,8vw,92px)/0.98 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
-.hero h1 em{color:var(--cobalt);font-style:italic}
-.hero .lede{font-size:20px;max-width:58ch}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);background:var(--surface);border-radius:4px;margin-top:8px}
-.facts div{padding:16px 18px;border-left:1px solid var(--rule);min-width:0}
-.facts div:first-child{border-left:0}
-.facts b{display:block;font:400 36px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
-.facts span{font-size:13.5px;color:var(--muted)}
-@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+body{background:var(--paper);color:var(--ink);font:16.5px/1.65 var(--body);margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:56px 88px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+p{margin:0;max-width:70ch}
+.mono{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted)}
+/* header */
+.hero{display:grid;gap:16px;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.hero .name{font:600 34px/1.15 var(--body);margin:0;letter-spacing:-.01em}
+.hero h1{font:500 21px/1.45 var(--body);margin:0;color:var(--ink);max-width:62ch}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.hero .lede{font-size:16.5px;color:var(--muted);max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px}
+.facts div{padding:16px 16px 16px 0;min-width:0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.facts b{display:block;font:600 24px/1.1 var(--body);color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.facts span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
 /* index */
-nav.index{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 8px}
-nav.index a{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:var(--surface);padding:6px 12px;border-radius:999px}
-nav.index a:hover{border-color:var(--cobalt);color:var(--cobalt)}
+nav.index{display:grid;gap:4px;margin:32px 0 0;padding:18px 20px;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+nav.index .mono{margin-bottom:4px}
+nav.index a{text-decoration:none;color:var(--ink);font-size:15px}
+nav.index a:hover{color:var(--accent);text-decoration:underline}
 /* case */
-.case{margin-top:72px;display:grid;grid-template-columns:120px 1fr;gap:28px}
-@media (max-width:760px){.case{grid-template-columns:1fr;gap:10px}}
-.tab{font:400 64px/0.9 var(--display);color:var(--cobalt)}
-.case h2{font:400 clamp(32px,4.6vw,46px)/1.08 var(--display);margin:6px 0 14px;text-wrap:balance}
+.case{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.tab{font:600 14px/1 var(--body);color:var(--accent);margin-bottom:10px}
+.tab::before{content:"Case study "}
+.case h2{font:600 clamp(23px,3.2vw,28px)/1.25 var(--body);margin:6px 0 12px;letter-spacing:-.005em;text-wrap:balance}
 .case .body{display:flex;flex-direction:column;gap:18px;min-width:0}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media (max-width:640px){.strip{grid-template-columns:1fr}}
-.strip div{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
-.strip b{display:block;font:400 30px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.strip{grid-template-columns:1fr}.strip div+div{border-left:0!important;padding-left:0!important;border-top:1px solid var(--rule)}}
+.strip div{padding:14px 14px 14px 0}
+.strip div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.strip b{display:block;font:600 20px/1.2 var(--body);color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:2px}
 .strip span{font-size:14px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
-@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
-.steps div{padding:12px 14px 0 0;min-width:0}
-.steps h3{font:500 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--cobalt)}
-.steps p{font-size:15.5px}
 .part{display:flex;flex-direction:column;gap:6px}
-.part h3{font:500 12.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--cobalt)}
-ul.plain{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:66ch}
-.how{margin-top:80px;padding-top:32px;border-top:1px solid var(--rule)}
-.how h2{font:400 clamp(30px,4vw,40px)/1.1 var(--display);margin:0 0 18px}
-.howgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media (max-width:760px){.howgrid{grid-template-columns:1fr 1fr}}@media (max-width:460px){.howgrid{grid-template-columns:1fr}}
-.howgrid div{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-width:0}
-.howgrid b{display:block;margin-bottom:6px}
+.part h3{font:600 15px/1.3 var(--body);margin:0;color:var(--ink)}
+ul.plain{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.how{margin-top:72px;padding-top:36px;border-top:1px solid var(--rule)}
+.how h2{font:600 24px/1.2 var(--body);margin:0 0 18px}
+.howgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--rule)}
+@media (max-width:560px){.howgrid{grid-template-columns:1fr}}
+.howgrid div{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);min-width:0}
+.howgrid b{display:block;margin-bottom:4px}
 .howgrid p{font-size:15px;color:var(--muted)}
-.tldr{font-weight:600;border-left:3px solid var(--cobalt);padding-left:12px}
-.learn{border-left:3px solid var(--signal);background:var(--signal-soft);padding:12px 16px;border-radius:0 4px 4px 0}
-.learn b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px;overflow-x:auto}
+.tldr{font-weight:500;background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 4px 4px 0;max-width:none}
+.learn{border-left:3px solid var(--rule);background:var(--note);padding:12px 16px;border-radius:0 4px 4px 0;max-width:none}
+.learn b{font-size:14px;color:var(--ink)}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px;overflow-x:auto}
 figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
 svg text{font-family:var(--body)}
-.draft{border:1px dashed var(--signal);background:var(--signal-soft)}
-.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);border:1px solid var(--signal);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
-footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media (prefers-reduced-motion:no-preference){.case{animation:rise .6s ease both}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -88,53 +85,55 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
 <div class="wrap">
 
 <header class="hero">
-  <span class="mono">Lokh Manda · Head of Product · Ascot, UK</span>
-  <h1>I identify customer problems and build products <em>that open new markets.</em></h1>
-  <p class="lede">I am Head of Product for research software used by 131 universities, NHS trusts and research bodies in 14 countries. I lead two product managers and a designer, and I set priorities for three engineering teams. Below are five short stories about opening new markets, building new products and deciding what to build.</p>
+  <span class="mono">Product portfolio</span>
+  <p class="name">Lokh Manda</p>
+  <h1>Head of Product, B2B SaaS. I turn customer evidence into new products and new markets, and I build with AI in everyday product work.</h1>
+  <p class="lede">I lead product for a multi-million ARR research management portfolio used by over 900,000 users at 131 universities, NHS trusts and research bodies in 14 countries. I lead two product managers and a designer, and I set priorities for three engineering teams. The five case studies below cover opening new markets, building new products and deciding what to build.</p>
   <div class="facts" role="list">
-    <div role="listitem"><b>~£225k</b><span>in deals won or closing in a new Canadian segment I opened</span></div>
-    <div role="listitem"><b>£150k+</b><span>yearly subscription revenue built from zero across the grant products I own</span></div>
+    <div role="listitem"><b>900,000+</b><span>users across 131 institutions in 14 countries</span></div>
     <div role="listitem"><b>2</b><span>new products taken from idea to paying customers in 3 markets</span></div>
-    <div role="listitem"><b>£600k+</b><span>of sales opportunities supported when I took our products into Australia and the Middle East</span></div>
+    <div role="listitem"><b>£25m+</b><span>of research funding costed and tracked in the products I built</span></div>
+    <div role="listitem"><b>3</b><span>new markets opened: Canada, Australia and the Middle East</span></div>
   </div>
 </header>
 
 <nav class="index" aria-label="Case studies">
-  <a href="#leading">01 · Leading change</a>
-  <a href="#tenders">02 · Lost bids to a new product</a>
-  <a href="#roadmap">03 · Choosing what to build</a>
-  <a href="#forma">04 · Forma: building with AI agents</a>
-  <a href="#expresso">05 · Expresso, a student app</a>
+  <span class="mono">Contents</span>
+  <a href="#leading">Leading change</a>
+  <a href="#tenders">Lost bids to a new product</a>
+  <a href="#roadmap">Choosing what to build</a>
+  <a href="#forma">Forma: building with AI agents</a>
+  <a href="#expresso">Expresso, a student app</a>
 </nav>
 <section class="case" id="leading" aria-labelledby="h6">
-  <div class="tab">01</div>
+  <div class="tab">1</div>
   <div class="body">
     <span class="mono">Leadership · changing how we build, and opening a new segment</span>
     <h2 id="h6">How I changed the way we build products, and opened a new market in Canada.</h2>
-    <p class="tldr">Customer discovery is now how the company builds products, and the Canadian segment I opened has about £225k in deals won or close to signing.</p>
+    <p class="tldr">Customer discovery is now how the company builds products, and the Canadian segment I opened has 6 institutions signed or at final contract stage.</p>
     <div class="part"><h3>The situation</h3><p>Before I took over Pre-Award, features were decided from internal assumptions, with little contact with the people who would use them. Later, our sales team in Canada began to hear a new request. Hospitals and universities wanted help with the many approvals a research study needs before it can start: ethics, privacy, contracts, budget and department sign-off.</p></div>
     <div class="part"><h3>What I did</h3><p>First, I proposed a different way of working: talk to customers before building. I ran structured discovery sessions with UK universities, rebuilt the Pre-Award plan around what they needed, and won leadership support to make this our standard way of developing products.</p><p>Second, I acted on the Canadian signal. I studied how the platform I managed could solve the approvals problem, and built a working prototype with AI tools in days. Our leadership team used it in early conversations with large accounts. With marketing, I then ran a session for 25 people from 12 hospitals and universities to test the idea. Their top needs were clear: fewer steps, one view of where every approval stands, and connected systems. From this, I built a roadmap for the new segment.</p><p>Finally, I coached a product manager on my team and handed the feature build over to him, so that I could focus on the shared platform underneath all our products.</p></div>
-    <div class="part"><h3>The result</h3><p>Customer discovery is now how the company builds products, and leadership credits me with introducing it and with creating a new product line. In Canada, the approvals offer is now part of the package for research hospitals. Three health organisations have signed deals worth about £190,000 in total, and a fourth deal, covering a university, a research institute and a hospital in Ontario, is at the final contract stage at about £33,000. The product manager I coached leads the rollout.</p></div>
-    <div class="strip"><div><b>6</b><span>Canadian institutions signed or about to sign</span></div><div><b>~£225k</b><span>in Canadian deals won or at final contract stage</span></div><div><b>1</b><span>product manager coached to own the new line</span></div></div>
+    <div class="part"><h3>The result</h3><p>Customer discovery is now how the company builds products, and leadership credits me with introducing it and with creating a new product line. In Canada, the approvals offer is now part of the package for research hospitals. Three health organisations have signed, and a fourth deal, covering a university, a research institute and a hospital in Ontario, is at the final contract stage. The product manager I coached leads the rollout.</p></div>
+    <div class="strip"><div><b>6</b><span>Canadian institutions signed or about to sign</span></div><div><b>1</b><span>new product line, from prototype to signed customers</span></div><div><b>1</b><span>product manager coached to own the new line</span></div></div>
     <p class="learn"><b>What I learned</b><br>Change sticks when people see the evidence early. A working prototype convinced people faster than any slide. And once a new product line is ready, the best next step is to coach someone else to own it.</p>
   </div>
 </section>
 <section class="case" id="tenders" aria-labelledby="h1">
-  <div class="tab">02</div>
+  <div class="tab">2</div>
   <div class="body">
     <span class="mono">Research funding software · new product</span>
     <h2 id="h1">We kept losing bids. The reason was written in the buyers' own documents.</h2>
-    <p class="tldr">A new product, Post-Award, came out of 22 tenders we had lost, and its first two customers signed deals worth about £65k a year.</p>
+    <p class="tldr">A new product, Post-Award, came out of 22 tenders we had lost, and it signed its first two customers.</p>
     <div class="part"><h3>The situation</h3><p>Universities and NHS trusts buy software through formal tenders. Our grant-funding software was losing too many of them, and our sales records only said "price" or "other".</p></div>
     <div class="part"><h3>What I did</h3><p>I read 22 tenders in full: what each buyer asked for, how they scored the bids, and the feedback they sent. One gap came up again and again. Buyers wanted to track how grant money is spent after a grant is awarded, and our software could not do this well. I wrote the business case for a new product to fill that gap, called Post-Award, and led its design and build with our engineers.</p></div>
     
-    <div class="part"><h3>The result</h3><p>Post-Award won its first two customers: an NHS trust in England and a research institute in Canada. Both bought it together with our budgeting product, Pre-Award, in deals worth about £65,000 a year combined. Today the grant products I own earn over £150,000 a year from seven institutions in the UK and Canada, starting from zero.</p></div>
-    <div class="strip"><div><b>22</b><span>tenders read in full</span></div><div><b>1</b><span>repeated gap behind most losses</span></div><div><b>~£65k</b><span>a year from the first two customers</span></div></div>
+    <div class="part"><h3>The result</h3><p>Post-Award won its first two customers: an NHS trust in England and a research institute in Canada. Both bought it together with our budgeting product, Pre-Award. Today the grant products I own have grown from zero to seven paying institutions in the UK and Canada, and they cost and track over £25m of research funding.</p></div>
+    <div class="strip"><div><b>22</b><span>tenders read in full</span></div><div><b>1</b><span>repeated gap behind most losses</span></div><div><b>0 → 7</b><span>paying institutions for the grant products</span></div></div>
     <p class="learn"><b>What I learned</b><br>Sales records often hide the real reason you lose. The buyer's own documents show what they actually scored, so I now read them before I accept any reason for a loss.</p>
   </div>
 </section>
 <section class="case" id="roadmap" aria-labelledby="h2">
-  <div class="tab">03</div>
+  <div class="tab">3</div>
   <div class="body">
     <span class="mono">Prioritisation · deciding where to invest</span>
     <h2 id="h2">Choosing what to build when everything seems important.</h2>
@@ -142,10 +141,10 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
     <div class="part"><h3>The situation</h3><p>When I became Head of Product, our plan of work was a long list of requests from sales, customers and senior managers. Each request made sense on its own, but we had no fair way to compare them, and three engineering teams could not build them all.</p></div>
     <div class="part"><h3>What I did</h3><p>I built a scoring model that every request goes through. Each item is scored on four things: how many customers are asking for it (demand), the revenue it can win or protect, how time-critical it is (a tender deadline or a contract renewal, for example), and how well it fits our strategy. That total is then divided by the effort to build it, so a small item with strong evidence can beat a large one with weak evidence.</p><p>I also set one rule: a new request must name what it will replace, because our team size is fixed. And I compared our products with six competitors in five countries, so we could see where we were behind.</p></div>
     <figure>
-      <p style="font:400 26px/1.25 var(--display);margin:0 0 14px;max-width:none">Priority = <span style="color:var(--cobalt)">(Demand + Revenue + Time criticality + Strategic fit)</span> ÷ Effort</p>
+      <p style="font:400 26px/1.25 var(--body);margin:0 0 14px;max-width:none">Priority = <span style="color:var(--accent)">(Demand + Revenue + Time criticality + Strategic fit)</span> ÷ Effort</p>
       <div style="overflow-x:auto"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px">
         <thead><tr><th style="padding:7px 8px;text-align:left" class="mono">Example item</th><th style="padding:7px 8px;text-align:center" class="mono">Demand</th><th style="padding:7px 8px;text-align:center" class="mono">Revenue</th><th style="padding:7px 8px;text-align:center" class="mono">Time</th><th style="padding:7px 8px;text-align:center" class="mono">Fit</th><th style="padding:7px 8px;text-align:center" class="mono">Effort</th><th style="padding:7px 8px;text-align:center" class="mono">Priority</th></tr></thead>
-        <tbody><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Funder rule update for a key market</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">4</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">4</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--cobalt)">9.0</td></tr><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Integration a large customer asked for</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--cobalt)">2.8</td></tr><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Nice-to-have report redesign</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">1</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">1</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--cobalt)">2.0</td></tr></tbody>
+        <tbody><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Funder rule update for a key market</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">4</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">4</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--accent)">9.0</td></tr><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Integration a large customer asked for</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">5</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--accent)">2.8</td></tr><tr><td style="padding:7px 8px;border-top:1px solid var(--rule)">Nice-to-have report redesign</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">1</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">1</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">2</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums">3</td><td style="padding:7px 8px;border-top:1px solid var(--rule);text-align:center;font-weight:600;color:var(--accent)">2.0</td></tr></tbody>
       </table></div>
       <figcaption>Each factor is scored from 1 to 5. The items and scores are made-up examples to show how the model works.</figcaption>
     </figure>
@@ -155,7 +154,7 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
   </div>
 </section>
 <section class="case" id="forma" aria-labelledby="h3">
-  <div class="tab">04</div>
+  <div class="tab">4</div>
   <div class="body">
     <span class="mono">My own product · built alone, 8 to 10 hours a week · <a href="https://forma.coach">forma.coach</a></span>
     <h2 id="h3">Forma: a live product I run with AI agents, inside the product and in how it is built.</h2>
@@ -169,11 +168,11 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
     <div class="part"><h3>Agents in the product</h3><p>Forma reads recovery data from your watch, and a rules engine picks the right workout for the day. It goes straight to your Garmin watch. I then deployed a Claude connector (a remote MCP server) into the live product, so you can ask Claude about your training. It signs you in with OAuth and has 6 tools. Every tool calls the same production endpoints as the web app, so the same billing, privacy and data rules apply to the agent. And no tool can write or change a workout: the agent explains, and the rules engine decides.</p></div>
     <figure><svg viewBox="0 0 640 150" width="100%" role="img" aria-label="Recovery data flows to the rules engine, which sets today's session and sends it to the Garmin watch. A Claude connector reads the same data through read-only tools and explains the session, but cannot change it.">
         <g font-size="13">
-          <rect x="10" y="20" width="110" height="46" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)"/><text x="65" y="48" text-anchor="middle" fill="var(--ink)">Recovery data</text>
+          <rect x="10" y="20" width="110" height="46" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="65" y="48" text-anchor="middle" fill="var(--ink)">Recovery data</text>
           <rect x="140" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="195" y="48" text-anchor="middle" fill="var(--ink)">Rules engine</text>
           <rect x="270" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="325" y="48" text-anchor="middle" fill="var(--ink)">Today's session</text>
           <rect x="400" y="20" width="110" height="46" rx="4" fill="var(--surface)" stroke="currentColor" stroke-opacity=".4"/><text x="455" y="48" text-anchor="middle" fill="var(--ink)">Garmin watch</text>
-          <rect x="140" y="96" width="240" height="46" rx="4" fill="var(--signal-soft)" stroke="var(--signal)"/><text x="260" y="117" text-anchor="middle" fill="var(--ink)">Claude connector: 6 read-only tools</text><text x="260" y="134" text-anchor="middle" fill="var(--muted)" font-size="12">explains, never decides</text>
+          <rect x="140" y="96" width="240" height="46" rx="4" fill="var(--note)" stroke="var(--muted)"/><text x="260" y="117" text-anchor="middle" fill="var(--ink)">Claude connector: 6 read-only tools</text><text x="260" y="134" text-anchor="middle" fill="var(--muted)" font-size="12">explains, never decides</text>
         </g>
         <g stroke="currentColor" stroke-opacity=".5" fill="none"><path d="M120 43h18M250 43h18M380 43h18"/><path d="M195 96V68M325 96V68" stroke-dasharray="4 3"/></g>
       </svg><figcaption>The agent reads the same data as the product, through the same rules. It cannot change a workout.</figcaption></figure>
@@ -188,14 +187,14 @@ footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--rule);display
   </div>
 </section>
 <section class="case" id="expresso" aria-labelledby="h5">
-  <div class="tab">05</div>
+  <div class="tab">5</div>
   <div class="body">
     <span class="mono">Co-founder · a campus community app for university students in India</span>
     <h2 id="h5">Expresso: building a habit on purpose, then testing every change.</h2>
     <p class="tldr">We cut the share of new users who left in their first days from 40% to 23%, and more than doubled the share still using the app a month later.</p>
     <div class="part"><h3>The situation</h3><p>Expresso was a community app where university students could share thoughts in campus groups and reply and react to each other. Most community apps lose new users within days, so the real challenge was getting students to come back.</p></div>
     <div class="part"><h3>What I did</h3><p>Before we designed any screen, we used Octalysis, a framework that lists eight reasons people stay engaged with a product, such as a sense of achievement, curiosity, or not wanting to miss out. We scored each part of the app against these eight reasons, so we knew why a student would return. We also gave every new version a clear guess to test, for example "a welcome feed picked for new users will reduce uninstalls", and one number to check it against.</p></div>
-    <figure><svg viewBox="0 0 640 440" width="100%" style="max-width:600px;display:block;margin:0 auto" role="img" aria-label="Octalysis chart comparing two parts of the app across eight motivation drives"><polygon points="320.0,167.5 343.0,177.0 352.5,200.0 343.0,223.0 320.0,232.5 297.0,223.0 287.5,200.0 297.0,177.0" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,135.0 366.0,154.0 385.0,200.0 366.0,246.0 320.0,265.0 274.0,246.0 255.0,200.0 274.0,154.0" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,102.5 388.9,131.1 417.5,200.0 388.9,268.9 320.0,297.5 251.1,268.9 222.5,200.0 251.1,131.1" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,70.0 411.9,108.1 450.0,200.0 411.9,291.9 320.0,330.0 228.1,291.9 190.0,200.0 228.1,108.1" fill="none" stroke="currentColor" stroke-opacity="0.25"/><line x1="320" y1="200" x2="320.0" y2="70.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="411.9" y2="108.1" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="450.0" y2="200.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="411.9" y2="291.9" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="320.0" y2="330.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="228.1" y2="291.9" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="190.0" y2="200.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="228.1" y2="108.1" stroke="currentColor" stroke-opacity=".12"/><polygon points="320.0,183.8 377.5,142.5 368.8,200.0 366.0,246.0 320.0,248.8 239.6,280.4 271.2,200.0 274.0,154.0" fill="var(--signal)" fill-opacity=".16" stroke="var(--signal)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="320.0" cy="183.8" r="3.2" fill="var(--signal)"/><circle cx="377.5" cy="142.5" r="3.2" fill="var(--signal)"/><circle cx="368.8" cy="200.0" r="3.2" fill="var(--signal)"/><circle cx="366.0" cy="246.0" r="3.2" fill="var(--signal)"/><circle cx="320.0" cy="248.8" r="3.2" fill="var(--signal)"/><circle cx="239.6" cy="280.4" r="3.2" fill="var(--signal)"/><circle cx="271.2" cy="200.0" r="3.2" fill="var(--signal)"/><circle cx="274.0" cy="154.0" r="3.2" fill="var(--signal)"/><polygon points="320.0,183.8 343.0,177.0 401.2,200.0 331.5,211.5 320.0,265.0 297.0,223.0 303.8,200.0 239.6,119.6" fill="var(--cobalt)" fill-opacity=".16" stroke="var(--cobalt)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="320.0" cy="183.8" r="3.2" fill="var(--cobalt)"/><circle cx="343.0" cy="177.0" r="3.2" fill="var(--cobalt)"/><circle cx="401.2" cy="200.0" r="3.2" fill="var(--cobalt)"/><circle cx="331.5" cy="211.5" r="3.2" fill="var(--cobalt)"/><circle cx="320.0" cy="265.0" r="3.2" fill="var(--cobalt)"/><circle cx="297.0" cy="223.0" r="3.2" fill="var(--cobalt)"/><circle cx="303.8" cy="200.0" r="3.2" fill="var(--cobalt)"/><circle cx="239.6" cy="119.6" r="3.2" fill="var(--cobalt)"/><text x="320.0" y="42.9" text-anchor="middle" font-size="13" fill="var(--muted)">Meaning</text><text x="426.9" y="87.1" text-anchor="start" font-size="13" fill="var(--muted)">Empowerment</text><text x="471.1" y="205.0" text-anchor="start" font-size="13" fill="var(--muted)">Social influence</text><text x="426.9" y="322.9" text-anchor="start" font-size="13" fill="var(--muted)">Unpredictability</text><text x="320.0" y="367.1" text-anchor="middle" font-size="13" fill="var(--muted)">Loss and avoidance</text><text x="213.1" y="322.9" text-anchor="end" font-size="13" fill="var(--muted)">Scarcity</text><text x="168.9" y="205.0" text-anchor="end" font-size="13" fill="var(--muted)">Ownership</text><text x="213.1" y="87.1" text-anchor="end" font-size="13" fill="var(--muted)">Accomplishment</text><g font-size="13"><rect x="150" y="412" width="12" height="12" rx="2" fill="var(--cobalt)"/><text x="168" y="422" fill="var(--ink)">Creating a profile</text><rect x="350" y="412" width="12" height="12" rx="2" fill="var(--signal)"/><text x="368" y="422" fill="var(--ink)">Discovering people</text></g></svg><figcaption>Our scores for two parts of the app, from 0 to 8 on each of the eight Octalysis reasons. Creating a profile relied on achievement and social connection. Discovering new people relied on scarcity and creativity.</figcaption></figure>
+    <figure><svg viewBox="0 0 640 440" width="100%" style="max-width:600px;display:block;margin:0 auto" role="img" aria-label="Octalysis chart comparing two parts of the app across eight motivation drives"><polygon points="320.0,167.5 343.0,177.0 352.5,200.0 343.0,223.0 320.0,232.5 297.0,223.0 287.5,200.0 297.0,177.0" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,135.0 366.0,154.0 385.0,200.0 366.0,246.0 320.0,265.0 274.0,246.0 255.0,200.0 274.0,154.0" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,102.5 388.9,131.1 417.5,200.0 388.9,268.9 320.0,297.5 251.1,268.9 222.5,200.0 251.1,131.1" fill="none" stroke="currentColor" stroke-opacity="0.12"/><polygon points="320.0,70.0 411.9,108.1 450.0,200.0 411.9,291.9 320.0,330.0 228.1,291.9 190.0,200.0 228.1,108.1" fill="none" stroke="currentColor" stroke-opacity="0.25"/><line x1="320" y1="200" x2="320.0" y2="70.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="411.9" y2="108.1" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="450.0" y2="200.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="411.9" y2="291.9" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="320.0" y2="330.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="228.1" y2="291.9" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="190.0" y2="200.0" stroke="currentColor" stroke-opacity=".12"/><line x1="320" y1="200" x2="228.1" y2="108.1" stroke="currentColor" stroke-opacity=".12"/><polygon points="320.0,183.8 377.5,142.5 368.8,200.0 366.0,246.0 320.0,248.8 239.6,280.4 271.2,200.0 274.0,154.0" fill="var(--muted)" fill-opacity=".16" stroke="var(--muted)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="320.0" cy="183.8" r="3.2" fill="var(--muted)"/><circle cx="377.5" cy="142.5" r="3.2" fill="var(--muted)"/><circle cx="368.8" cy="200.0" r="3.2" fill="var(--muted)"/><circle cx="366.0" cy="246.0" r="3.2" fill="var(--muted)"/><circle cx="320.0" cy="248.8" r="3.2" fill="var(--muted)"/><circle cx="239.6" cy="280.4" r="3.2" fill="var(--muted)"/><circle cx="271.2" cy="200.0" r="3.2" fill="var(--muted)"/><circle cx="274.0" cy="154.0" r="3.2" fill="var(--muted)"/><polygon points="320.0,183.8 343.0,177.0 401.2,200.0 331.5,211.5 320.0,265.0 297.0,223.0 303.8,200.0 239.6,119.6" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="320.0" cy="183.8" r="3.2" fill="var(--accent)"/><circle cx="343.0" cy="177.0" r="3.2" fill="var(--accent)"/><circle cx="401.2" cy="200.0" r="3.2" fill="var(--accent)"/><circle cx="331.5" cy="211.5" r="3.2" fill="var(--accent)"/><circle cx="320.0" cy="265.0" r="3.2" fill="var(--accent)"/><circle cx="297.0" cy="223.0" r="3.2" fill="var(--accent)"/><circle cx="303.8" cy="200.0" r="3.2" fill="var(--accent)"/><circle cx="239.6" cy="119.6" r="3.2" fill="var(--accent)"/><text x="320.0" y="42.9" text-anchor="middle" font-size="13" fill="var(--muted)">Meaning</text><text x="426.9" y="87.1" text-anchor="start" font-size="13" fill="var(--muted)">Empowerment</text><text x="471.1" y="205.0" text-anchor="start" font-size="13" fill="var(--muted)">Social influence</text><text x="426.9" y="322.9" text-anchor="start" font-size="13" fill="var(--muted)">Unpredictability</text><text x="320.0" y="367.1" text-anchor="middle" font-size="13" fill="var(--muted)">Loss and avoidance</text><text x="213.1" y="322.9" text-anchor="end" font-size="13" fill="var(--muted)">Scarcity</text><text x="168.9" y="205.0" text-anchor="end" font-size="13" fill="var(--muted)">Ownership</text><text x="213.1" y="87.1" text-anchor="end" font-size="13" fill="var(--muted)">Accomplishment</text><g font-size="13"><rect x="150" y="412" width="12" height="12" rx="2" fill="var(--accent)"/><text x="168" y="422" fill="var(--ink)">Creating a profile</text><rect x="350" y="412" width="12" height="12" rx="2" fill="var(--muted)"/><text x="368" y="422" fill="var(--ink)">Discovering people</text></g></svg><figcaption>Our scores for two parts of the app, from 0 to 8 on each of the eight Octalysis reasons. Creating a profile relied on achievement and social connection. Discovering new people relied on scarcity and creativity.</figcaption></figure>
     <div class="part"><h3>The result</h3><p>We spoke with more than 300 students, and grew to over 3,400 registered users on more than 13 campuses, including IITs and NITs. Between 15% and 26% of users were active each day. The share of new users who left in their first days fell from 40% to 23%, and the share still using the app a month later rose from 9% to 22%.</p></div>
     <div class="strip"><div><b>300+</b><span>student interviews</span></div><div><b>40% → 23%</b><span>of new users left in their first days</span></div><div><b>9% → 22%</b><span>of users still active a month later</span></div></div>
     <p class="learn"><b>What I learned</b><br>Keeping users is something you design, not something you hope for. Naming why each screen matters, and testing one change at a time, is a habit I still use in business software today.</p>
