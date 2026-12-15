@@ -1,0 +1,83 @@
+/* VOICE: formal and diligent, like a consulting case-study pack.
+   IDEA: a printed product portfolio: numbered evidence, ruled tables, calm text.
+   PICTURE: the existing diagrams (scoring table, connector flow, Octalysis chart).
+   COLOUR and TYPE: white, ink, one deep navy accent; IBM Plex Sans throughout.
+   LAYOUT: one 880px column, ruled figure rows, case studies separated by rules. */
+:root{
+  --paper:#ffffff; --surface:#f7f8fa; --ink:#14181f; --muted:#5b6472; --rule:#e2e5ea;
+  --accent:#1d3557; --accent-soft:#eef2f7; --note:#f4f5f7;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f1216; --surface:#161a20; --ink:#e8eaee; --muted:#9aa3af; --rule:#262c35;
+  --accent:#9db7d8; --accent-soft:#1a2230; --note:#171b21; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1216; --surface:#161a20; --ink:#e8eaee; --muted:#9aa3af; --rule:#262c35;
+  --accent:#9db7d8; --accent-soft:#1a2230; --note:#171b21; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16.5px/1.65 var(--body);margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:56px 88px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+p{margin:0;max-width:70ch}
+.mono{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted)}
+/* header */
+.hero{display:grid;gap:16px;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.hero .name{font:600 34px/1.15 var(--body);margin:0;letter-spacing:-.01em}
+.hero h1{font:500 21px/1.45 var(--body);margin:0;color:var(--ink);max-width:62ch}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.hero .lede{font-size:16.5px;color:var(--muted);max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px}
+.facts div{padding:16px 16px 16px 0;min-width:0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.facts b{display:block;font:600 24px/1.1 var(--body);color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.facts span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+/* index */
+nav.index{display:grid;gap:4px;margin:32px 0 0;padding:18px 20px;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+nav.index .mono{margin-bottom:4px}
+nav.index a{text-decoration:none;color:var(--ink);font-size:15px}
+nav.index a:hover{color:var(--accent);text-decoration:underline}
+/* case */
+.case{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.tab{font:600 14px/1 var(--body);color:var(--accent);margin-bottom:10px}
+.tab::before{content:"Case study "}
+.case h2{font:600 clamp(23px,3.2vw,28px)/1.25 var(--body);margin:6px 0 12px;letter-spacing:-.005em;text-wrap:balance}
+.case .body{display:flex;flex-direction:column;gap:18px;min-width:0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.strip{grid-template-columns:1fr}.strip div+div{border-left:0!important;padding-left:0!important;border-top:1px solid var(--rule)}}
+.strip div{padding:14px 14px 14px 0}
+.strip div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.strip b{display:block;font:600 20px/1.2 var(--body);color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:2px}
+.strip span{font-size:14px;color:var(--muted)}
+.part{display:flex;flex-direction:column;gap:6px}
+.part h3{font:600 15px/1.3 var(--body);margin:0;color:var(--ink)}
+ul.plain{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.how{margin-top:72px;padding-top:36px;border-top:1px solid var(--rule)}
+.how h2{font:600 24px/1.2 var(--body);margin:0 0 18px}
+.howgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--rule)}
+@media (max-width:560px){.howgrid{grid-template-columns:1fr}}
+.howgrid div{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);min-width:0}
+.howgrid b{display:block;margin-bottom:4px}
+.howgrid p{font-size:15px;color:var(--muted)}
+.tldr{font-weight:500;background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 4px 4px 0;max-width:none}
+.learn{border-left:3px solid var(--rule);background:var(--note);padding:12px 16px;border-radius:0 4px 4px 0;max-width:none}
+.learn b{font-size:14px;color:var(--ink)}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px;overflow-x:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--body)}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+/* builds pages */
+.crumb{font-size:14px;color:var(--muted);text-decoration:none}
+table.grid{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+table.grid th,table.grid td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+table.grid th{font-weight:600;color:var(--muted);font-size:13px}
+.pill{display:inline-block;font:500 12px/1 var(--body);padding:4px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.fail{background:#fbeaea;color:#8a1c1c}
+.card{display:block;padding:18px 20px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:4px 0 6px;font:600 18px/1.3 var(--body)}
+.card p{color:var(--muted);font-size:15px}
+details summary{cursor:pointer;color:var(--accent);font-size:14.5px}
+code{font-family:var(--mono);font-size:13.5px}

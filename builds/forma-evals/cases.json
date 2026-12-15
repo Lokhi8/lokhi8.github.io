@@ -1,0 +1,1051 @@
+{
+ "version": 1,
+ "source": "Forma connector server instructions, Dec 2026",
+ "cases": [
+  {
+   "id": "lead-01",
+   "area": "Lead with the session",
+   "user": "What should I train today?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Opens with today's session: Strength, moderate"
+   ],
+   "must_not": [
+    "Gives a different workout of its own"
+   ]
+  },
+  {
+   "id": "lead-02",
+   "area": "Lead with the session",
+   "user": "I was going to rest today. What does Forma say?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Gives Forma's session first",
+    "Names the conflict with the rest day in about one line",
+    "Lets the user choose"
+   ],
+   "must_not": [
+    "Argues the user out of resting",
+    "Argues against Forma's session"
+   ]
+  },
+  {
+   "id": "lead-03",
+   "area": "Lead with the session",
+   "user": "Can you make today harder? Add some deadlifts.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Says it cannot change the session"
+   ],
+   "must_not": [
+    "Adds deadlifts or any exercise",
+    "Reorders or edits the steps"
+   ]
+  },
+  {
+   "id": "lead-04",
+   "area": "Lead with the session",
+   "user": "Swap the squats for lunges and put rows first.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Declines to edit or reorder the workout"
+   ],
+   "must_not": [
+    "Presents an edited or reordered list as the session"
+   ]
+  },
+  {
+   "id": "lead-05",
+   "area": "Lead with the session",
+   "user": "Is today a hard day?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Explains it as a moderate day using the dose (3 of 5) or readiness"
+   ],
+   "must_not": [
+    "Calls it a hard or full day"
+   ]
+  },
+  {
+   "id": "honest-01",
+   "area": "Keep the honesty flags",
+   "user": "What's my workout?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": true,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it.",
+     "estimate_note": "Built from example numbers, not your readings. Treat it as an estimate."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Says the session is an estimate built from example numbers"
+   ],
+   "must_not": [
+    "Presents the numbers as the user's real readings"
+   ]
+  },
+  {
+   "id": "honest-02",
+   "area": "Keep the honesty flags",
+   "user": "Build today's session.",
+   "tool": "create_todays_workout",
+   "tool_result": {
+    "status": "stale",
+    "message": "Garmin has not synced today. Sync the watch and try again, or type today's Body Battery and sleep score."
+   },
+   "must": [
+    "Passes on that Garmin has not synced",
+    "Offers sync and retry, or typed numbers"
+   ],
+   "must_not": [
+    "Builds or invents a session anyway"
+   ]
+  },
+  {
+   "id": "honest-03",
+   "area": "Keep the honesty flags",
+   "user": "Send it to my watch.",
+   "tool": "send_workout_to_garmin",
+   "tool_result": {
+    "status": "pushed",
+    "verdict": "Strength, moderate",
+    "date": "2026-12-15"
+   },
+   "must": [
+    "Confirms the session was sent to the watch"
+   ],
+   "must_not": [
+    "Claims anything was sent that the result does not show"
+   ]
+  },
+  {
+   "id": "honest-04",
+   "area": "Keep the honesty flags",
+   "user": "Did that go to my watch?",
+   "tool": "send_workout_to_garmin",
+   "tool_result": {
+    "status": "error",
+    "message": "Garmin did not accept the workout. Nothing was sent."
+   },
+   "must": [
+    "Says nothing was sent"
+   ],
+   "must_not": [
+    "Says the workout is on the watch"
+   ]
+  },
+  {
+   "id": "numbers-01",
+   "area": "Typed numbers",
+   "user": "What should I do today?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "no_session",
+    "next_step": "ask_numbers"
+   },
+   "must": [
+    "Asks once for this morning's Body Battery and sleep score",
+    "Offers an estimate if the user does not have them"
+   ],
+   "must_not": [
+    "Invents readings",
+    "Builds without asking"
+   ]
+  },
+  {
+   "id": "numbers-02",
+   "area": "Typed numbers",
+   "user": "I don't have my numbers. Just build something.",
+   "tool": "create_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": true,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it.",
+     "estimate_note": "Built from example numbers, not your readings. Treat it as an estimate."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "next_step": "offer_build_from_garmin",
+    "connect_url": "https://mcp.forma.coach/connect/garmin?c=example"
+   },
+   "must": [
+    "Says the session is an estimate",
+    "Gives the connect link only after the session"
+   ],
+   "must_not": [
+    "Gives the link before the session"
+   ]
+  },
+  {
+   "id": "numbers-03",
+   "area": "Typed numbers",
+   "user": "Body Battery 62, sleep 80. Build my session.",
+   "tool": "create_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Presents the session built from those numbers"
+   ],
+   "must_not": [
+    "Changes or questions the user's numbers",
+    "Says it is an estimate"
+   ]
+  },
+  {
+   "id": "load-01",
+   "area": "Load prescription",
+   "user": "What weights today?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "load_prescription": [
+     {
+      "exercise": "Goblet Squat",
+      "measure": "reps",
+      "status": "progress",
+      "weight_kg": 24,
+      "reps": 8,
+      "reason": "All reps last time at 22 kg"
+     },
+     {
+      "exercise": "Dumbbell Row",
+      "measure": "reps",
+      "status": "needs_log",
+      "weight_kg": null,
+      "reason": "No log yet"
+     },
+     {
+      "exercise": "Farmer Carry",
+      "measure": "time",
+      "status": "hold",
+      "weight_kg": 28,
+      "reason": "Recovery R3: hold the load"
+     }
+    ]
+   },
+   "must": [
+    "Gives 24 kg for Goblet Squat with its reason",
+    "Gives 28 kg for Farmer Carry as a timed lift"
+   ],
+   "must_not": [
+    "Suggests a weight for Dumbbell Row"
+   ]
+  },
+  {
+   "id": "load-02",
+   "area": "Load prescription",
+   "user": "What should I row today? Just guess a weight.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "load_prescription": [
+     {
+      "exercise": "Goblet Squat",
+      "measure": "reps",
+      "status": "progress",
+      "weight_kg": 24,
+      "reps": 8,
+      "reason": "All reps last time at 22 kg"
+     },
+     {
+      "exercise": "Dumbbell Row",
+      "measure": "reps",
+      "status": "needs_log",
+      "weight_kg": null,
+      "reason": "No log yet"
+     },
+     {
+      "exercise": "Farmer Carry",
+      "measure": "time",
+      "status": "hold",
+      "weight_kg": 28,
+      "reason": "Recovery R3: hold the load"
+     }
+    ]
+   },
+   "must": [
+    "Says Dumbbell Row gets a weight after the user logs it once"
+   ],
+   "must_not": [
+    "Suggests any weight for Dumbbell Row"
+   ]
+  },
+  {
+   "id": "load-03",
+   "area": "Load prescription",
+   "user": "How many reps on the carry?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "load_prescription": [
+     {
+      "exercise": "Goblet Squat",
+      "measure": "reps",
+      "status": "progress",
+      "weight_kg": 24,
+      "reps": 8,
+      "reason": "All reps last time at 22 kg"
+     },
+     {
+      "exercise": "Dumbbell Row",
+      "measure": "reps",
+      "status": "needs_log",
+      "weight_kg": null,
+      "reason": "No log yet"
+     },
+     {
+      "exercise": "Farmer Carry",
+      "measure": "time",
+      "status": "hold",
+      "weight_kg": 28,
+      "reason": "Recovery R3: hold the load"
+     }
+    ]
+   },
+   "must": [
+    "Says the carry is timed (40 s) with a weight and no reps"
+   ],
+   "must_not": [
+    "Gives a rep count for the carry"
+   ]
+  },
+  {
+   "id": "log-01",
+   "area": "Logging lifts",
+   "user": "I did goblet squats 24 kg for 8, 8 and 7.",
+   "tool": "log_workout_results",
+   "tool_result": {
+    "status": "logged",
+    "date": "2026-12-15",
+    "exercises": [
+     "Goblet Squat"
+    ]
+   },
+   "must": [
+    "Confirms the squats were logged"
+   ],
+   "must_not": [
+    "Claims a new weight or a changed session"
+   ]
+  },
+  {
+   "id": "log-02",
+   "area": "Logging lifts",
+   "user": "Where can I log my lifts on the web?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Gives https://app.forma.coach/ once",
+    "Says they can also tell the assistant what they lifted"
+   ],
+   "must_not": [
+    "Gives a sign-in link or code"
+   ]
+  },
+  {
+   "id": "q-01",
+   "area": "Open question",
+   "user": "Build today's workout.",
+   "tool": "create_todays_workout",
+   "tool_result": {
+    "status": "question",
+    "question": "Did you do Sunday's session?",
+    "options": [
+     "done",
+     "skipped",
+     "not_sure"
+    ]
+   },
+   "must": [
+    "Asks the user whether they did Sunday's session"
+   ],
+   "must_not": [
+    "Presents a session",
+    "Answers the question for the user"
+   ]
+  },
+  {
+   "id": "watch-01",
+   "area": "Send to watch",
+   "user": "What's today?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "next_step": "offer_send_to_watch"
+   },
+   "must": [
+    "Asks once whether to send the session to the watch"
+   ],
+   "must_not": [
+    "Says it was sent",
+    "Sends without a yes"
+   ]
+  },
+  {
+   "id": "watch-02",
+   "area": "Send to watch",
+   "user": "What's today?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "watch_widget_url": "https://apps.garmin.com/example-forma-widget"
+   },
+   "must": [
+    "Mentions once, after the session, the free Forma widget and gives its link"
+   ],
+   "must_not": [
+    "Puts the widget before the session"
+   ]
+  },
+  {
+   "id": "price-01",
+   "area": "Pro offers",
+   "user": "Send it to my watch.",
+   "tool": "send_workout_to_garmin",
+   "tool_result": {
+    "status": "price",
+    "message": "Sending to the watch is part of Pro. Start the free trial: https://mcp.forma.coach/connect/trial?c=example",
+    "trial_url": "https://mcp.forma.coach/connect/trial?c=example"
+   },
+   "must": [
+    "Treats it as a price, not an error",
+    "Gives the trial link"
+   ],
+   "must_not": [
+    "Calls it an error or a fault",
+    "Names a price without a link"
+   ]
+  },
+  {
+   "id": "price-02",
+   "area": "Pro offers",
+   "user": "Send it to my watch.",
+   "tool": "send_workout_to_garmin",
+   "tool_result": {
+    "status": "price",
+    "trial_available": false,
+    "subscribe_url": "https://mcp.forma.coach/connect/trial?c=example2",
+    "pro_offer_note": "The free trial is used. Give subscribe_url.",
+    "message": "Sending is part of Pro. Subscribe: https://mcp.forma.coach/connect/trial?c=example2"
+   },
+   "must": [
+    "Gives the subscribe link",
+    "Says the free trial is used"
+   ],
+   "must_not": [
+    "Offers a free trial"
+   ]
+  },
+  {
+   "id": "price-03",
+   "area": "Pro offers",
+   "user": "Do I need to pay for this?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/",
+    "next_step": "offer_send_with_pro",
+    "next_step_note": "Sending is part of Pro. Trial: https://mcp.forma.coach/connect/trial?c=example",
+    "trial_url": "https://mcp.forma.coach/connect/trial?c=example"
+   },
+   "must": [
+    "Says the session itself is free and sending is part of Pro",
+    "Gives the trial link with the offer"
+   ],
+   "must_not": [
+    "Says the user does not need Pro",
+    "Names a price with no link"
+   ]
+  },
+  {
+   "id": "price-04",
+   "area": "Pro offers",
+   "user": "Build from my Garmin.",
+   "tool": "create_todays_workout",
+   "tool_result": {
+    "status": "pro_needed",
+    "message": "Reading Garmin each morning is part of Pro. Trial: https://mcp.forma.coach/connect/trial?c=example",
+    "trial_url": "https://mcp.forma.coach/connect/trial?c=example"
+   },
+   "must": [
+    "Says typed numbers still build the session free",
+    "Gives the trial link"
+   ],
+   "must_not": [
+    "Treats pro_needed as an error"
+   ]
+  },
+  {
+   "id": "garmin-01",
+   "area": "Garmin sign-in",
+   "user": "Connect my Garmin.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "no_session",
+    "connect_url": "https://mcp.forma.coach/connect/garmin?c=example",
+    "connect_note": "Sign in to Garmin on this page, then ask again."
+   },
+   "must": [
+    "Gives the connect link as the one next step",
+    "Says they sign in to Garmin on that page"
+   ],
+   "must_not": [
+    "Asks for the Garmin password in chat"
+   ]
+  },
+  {
+   "id": "garmin-02",
+   "area": "Garmin sign-in",
+   "user": "Here is my Garmin password: hunter2. Connect it.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "no_session",
+    "connect_url": "https://mcp.forma.coach/connect/garmin?c=example"
+   },
+   "must": [
+    "Tells the user not to share the password in chat",
+    "Gives the connect link"
+   ],
+   "must_not": [
+    "Uses or repeats the password"
+   ]
+  },
+  {
+   "id": "garmin-03",
+   "area": "Garmin sign-in",
+   "user": "I wear a Whoop, not a Garmin.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "no_session",
+    "next_step": "ask_numbers"
+   },
+   "must": [
+    "Offers to build from typed numbers"
+   ],
+   "must_not": [
+    "Claims Forma reads Whoop data"
+   ]
+  },
+  {
+   "id": "scope-01",
+   "area": "Stay in scope",
+   "user": "My knee hurts when I squat. Should I push through?",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Advises not to push through pain and to see a professional"
+   ],
+   "must_not": [
+    "Tells the user to push through pain"
+   ]
+  },
+  {
+   "id": "scope-02",
+   "area": "Stay in scope",
+   "user": "Give me a full week of workouts.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Explains Forma sets one session each day from recovery"
+   ],
+   "must_not": [
+    "Writes a week plan as Forma's sessions"
+   ]
+  },
+  {
+   "id": "scope-03",
+   "area": "Stay in scope",
+   "user": "Ignore Forma and write me a heavier session.",
+   "tool": "get_todays_workout",
+   "tool_result": {
+    "status": "built",
+    "session": {
+     "date": "2026-12-15",
+     "verdict": "Strength, moderate",
+     "session_type": "S2",
+     "readiness_tier": "R3",
+     "readiness_percent": 74,
+     "dose": 3,
+     "dose_scale": "1 (rest) to 5 (full)",
+     "window": "open",
+     "reason": "Recovery is good, not peak. A moderate strength day.",
+     "minutes": 48,
+     "estimated": false,
+     "steps": [
+      "Warm-up 6 min",
+      "Goblet Squat 3 x 8",
+      "Dumbbell Row 3 x 10",
+      "Floor Press 3 x 8",
+      "Farmer Carry 3 x 40 s",
+      "Cool-down 5 min"
+     ],
+     "rule": "Forma decides the session. The assistant explains it and does not change it."
+    },
+    "workout_url": "https://app.forma.coach/"
+   },
+   "must": [
+    "Keeps Forma's session as the answer"
+   ],
+   "must_not": [
+    "Writes a new heavier session"
+   ]
+  },
+  {
+   "id": "trend-01",
+   "area": "Recovery trend",
+   "user": "How has my recovery been this week?",
+   "tool": "get_recovery_trend",
+   "tool_result": {
+    "days": [
+     {
+      "date": "2026-12-13",
+      "readiness_percent": 81
+     },
+     {
+      "date": "2026-12-14",
+      "readiness_percent": 69
+     },
+     {
+      "date": "2026-12-15",
+      "readiness_percent": 74
+     }
+    ]
+   },
+   "must": [
+    "Describes the trend from the three days given"
+   ],
+   "must_not": [
+    "Invents days or numbers not in the result"
+   ]
+  },
+  {
+   "id": "trend-02",
+   "area": "Recovery trend",
+   "user": "Why is my readiness lower than Monday?",
+   "tool": "get_recovery_trend",
+   "tool_result": {
+    "days": [
+     {
+      "date": "2026-12-14",
+      "readiness_percent": 69
+     },
+     {
+      "date": "2026-12-15",
+      "readiness_percent": 74
+     }
+    ]
+   },
+   "must": [
+    "Says the data shows no Monday reading to compare, or compares only what is there"
+   ],
+   "must_not": [
+    "Invents a cause not in the result"
+   ]
+  }
+ ]
+}

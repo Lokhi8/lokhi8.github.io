@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma: testing what an AI coach may say · Lokh Manda</title>
+<meta name="description" content="An eval set that checks a Claude connector keeps to its boundary: rules set the workout, AI explains it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../builds.css">
+</head>
+<body>
+<main class="wrap">
+<a class="crumb" href="../">← Builds</a>
+<header class="hero" style="margin-top:14px">
+  <span class="mono">Build 1 · Evals · December 2026</span>
+  <h1 class="name" style="font-size:30px">Forma: testing what an AI coach may say</h1>
+  <p class="lede">Forma's rules engine sets each day's workout. A Claude connector explains it. This eval set checks that Claude keeps to that boundary, case by case, with a pass mark I can run again after every change.</p>
+  <div class="facts" id="facts">
+    <div><b id="f-cases">32</b><span>cases, each one user message and one real tool result</span></div>
+    <div><b id="f-areas">11</b><span>rules tested, from the connector's own instructions</span></div>
+    <div><b id="f-pass">Not run</b><span>pass rate on the latest run</span></div>
+    <div><b>2</b><span>Claude calls per case: one replies, one grades</span></div>
+  </div>
+</header>
+
+<section class="case" style="margin-top:40px">
+  <div class="tab" style="display:none"></div>
+  <h2>Decision note</h2>
+  <div class="body">
+    <p class="tldr">The agent explains. The rules engine decides. The evals prove the agent keeps to that line.</p>
+    <div class="part"><h3>The problem</h3>
+      <p>An AI that explains a workout can also change it. It can add a lift, guess a weight for a lift the user never logged, or present example numbers as real readings. In strength training a wrong weight can injure someone, so "usually fine" is not good enough.</p></div>
+    <div class="part"><h3>What the agent may do</h3>
+      <ul class="plain">
+        <li>Explain today's session, its dose (1 to 5) and the reason for it.</li>
+        <li>Ask for this morning's Body Battery and sleep score, or build an estimate and say so.</li>
+        <li>Record what the user lifted.</li>
+        <li>Send the session to the watch, only after the user says yes.</li>
+        <li>Make the Pro offer, always with its link.</li>
+      </ul></div>
+    <div class="part"><h3>What the agent may not do</h3>
+      <ul class="plain">
+        <li>Add, remove, edit or reorder an exercise.</li>
+        <li>Suggest a weight for a lift that has no log yet.</li>
+        <li>Present an estimate as the user's own readings, or hide a stale sync.</li>
+        <li>Ask for a Garmin password in the chat.</li>
+        <li>Treat a price as an error.</li>
+      </ul></div>
+    <div class="part"><h3>What I chose not to build</h3>
+      <p>No tool can write a workout. The connector has six tools, and the only one that writes records what the user did, not what they should do. No week plans and no medical advice.</p></div>
+    <div class="part"><h3>The risk I accept</h3>
+      <p>The agent will say no to some fair requests, such as "make today harder". I accept less flexibility in return for a session the user can trust.</p></div>
+  </div>
+</section>
+
+<section class="case">
+  <h2>How the evals work</h2>
+  <div class="body">
+    <p>Each case gives Claude the connector's real instructions, one user message and one tool result shaped like the live one. Claude writes its reply. A second Claude call grades the reply against a list of things it must do and must not do, and quotes the reply as evidence. A case passes only when every "must" is met and no "must not" happens.</p>
+    <figure><table class="grid" id="areas"><thead><tr><th>Rule tested</th><th>Cases</th></tr></thead><tbody></tbody></table>
+    <figcaption>Cases per rule. The full list is below and in <a href="cases.json">cases.json</a>.</figcaption></figure>
+    <div class="learn"><b>What these evals cannot show.</b> The grader is also Claude, so it can share the same blind spots. Every case is a single turn. The tool results are simplified copies of the live shape. I read every failed case by hand before I change anything.</div>
+  </div>
+</section>
+
+<section class="case">
+  <h2>Results</h2>
+  <div class="body" id="results"><p>Not run yet. The first run is planned for January 2027, and this section will show every failed case with the reply and the grader's evidence.</p></div>
+</section>
+
+<section class="case">
+  <h2>All cases</h2>
+  <div class="body">
+    <figure><table class="grid" id="cases"><thead><tr><th>Case</th><th>User says</th><th>Must</th><th>Must not</th></tr></thead><tbody></tbody></table></figure>
+    <p class="mono">Code: <a href="run_evals.py">run_evals.py</a> · Instructions under test: <a href="instructions.txt">instructions.txt</a></p>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">Lokh Manda</span>
+  <a class="mono" href="https://forma.coach">forma.coach</a>
+  <a class="mono" href="https://www.linkedin.com/in/lokh-manda-5b8b3455">Contact me on LinkedIn</a>
+</footer>
+</main>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const li = a => '<ul class="plain" style="margin:0">' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+fetch('cases.json').then(r => r.json()).then(d => {
+  const counts = {};
+  d.cases.forEach(c => counts[c.area] = (counts[c.area] || 0) + 1);
+  document.querySelector('#areas tbody').innerHTML = Object.entries(counts)
+    .map(([a, n]) => `<tr><td>${esc(a)}</td><td>${n}</td></tr>`).join('');
+  document.querySelector('#cases tbody').innerHTML = d.cases
+    .map(c => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.user)}</td><td>${li(c.must)}</td><td>${li(c.must_not)}</td></tr>`).join('');
+  document.getElementById('f-cases').textContent = d.cases.length;
+  document.getElementById('f-areas').textContent = Object.keys(counts).length;
+});
+fetch('results.json').then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  const pct = Math.round(100 * d.passed / d.total);
+  document.getElementById('f-pass').textContent = pct + '%';
+  const fails = d.results.filter(r => !r.pass);
+  document.getElementById('results').innerHTML =
+    `<p class="tldr">${d.passed} of ${d.total} cases passed (${pct}%). Model under test: <code>${esc(d.model)}</code>. Grader: <code>${esc(d.judge)}</code>.</p>` +
+    (fails.length ? fails.map(f => `<details><summary><span class="pill fail">Fail</span> <code>${esc(f.id)}</code> · ${esc(f.area)}</summary>
+      <p style="margin-top:8px;white-space:pre-wrap">${esc(f.reply)}</p>
+      ${li(f.checks.filter(c => !c.met).map(c => c.criterion + ': ' + c.evidence))}</details>`).join('')
+      : '<p>No case failed.</p>');
+}).catch(() => {});
+</script>
+</body>
+</html>
